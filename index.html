@@ -28,7 +28,7 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans KR",system-ui,sans-serif;overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
 a{color:inherit}
 .band{padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
@@ -96,10 +96,10 @@ main.solo .rows{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px
 .main h3{margin:0;font-size:17px;font-weight:700;line-height:1.35}
 .main:hover h3{color:var(--open);text-decoration:underline;text-underline-offset:3px}
 .main p{margin:2px 0 0;color:var(--sub);font-size:14.5px;line-height:1.5}
-.tag{display:inline-block;margin-top:5px;font-size:13.5px;font-weight:700;color:var(--leaf);
-  border:1.5px solid currentColor;border-radius:8px;padding:1px 8px}
+.more a.tag{font-size:13.5px;font-weight:700;color:var(--leaf);text-decoration:none;
+  border:1.5px solid currentColor;border-radius:8px;padding:0 8px;min-height:28px}
 .note{color:var(--open);font-weight:500;font-size:14px;margin:4px 0 0}
-.more{grid-column:2;display:flex;flex-wrap:wrap;gap:2px 14px;margin-top:4px}
+.more{grid-column:2;display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;margin-top:4px}
 .more a{font-size:14px;color:var(--sub);text-decoration:underline;text-underline-offset:3px;
   min-height:28px;display:inline-flex;align-items:center}
 .more a:hover{color:var(--ink)}
@@ -139,7 +139,7 @@ footer a{font-weight:700;color:var(--ink)}
     </div>
     <form class="find" id="findForm" role="search">
       <label for="q" style="position:absolute;left:-9999px">도구 찾기</label>
-      <input id="q" type="search" placeholder="찾을 도구 이름이나 하는 일 (예: 타이머)" autocomplete="off">
+      <input id="q" type="search" placeholder="도구 찾기 (예: 타이머, 뽑기)" autocomplete="off">
       <button type="button" id="clear" hidden>지우기</button>
     </form>
   </div>
@@ -290,13 +290,13 @@ const icon = t => esc(t.icon || [...t.name][0]);
 // 도구 한 줄 만들기: 그림 · 이름(누르면 열림) · 별표, 아래에 설명 링크
 const row = t => {
   const k = KIND[t.kind] || KIND.web, on = stars.includes(t.name);
-  const links = (t.info ? [`<a href="${esc(t.info)}">설명</a>`] : [])
+  const links = (k.tag ? [`<a class="tag" href="${esc(t.url)}">${k.tag}</a>`] : [])
+    .concat(t.info ? [`<a href="${esc(t.info)}">설명</a>`] : [])
     .concat((t.extra || []).map(x => `<a class="dl" href="${esc(x.url)}">⬇ ${esc(x.label)}</a>`));
   return `<li class="row">
     <span class="ico" aria-hidden="true">${icon(t)}</span>
     <a class="main" href="${esc(t.url)}">
       <h3>${esc(t.name)}</h3><p>${esc(t.desc)}</p>
-      ${k.tag ? `<span class="tag">${k.tag}</span>` : ""}
       ${t.note ? `<p class="note">${esc(t.note)}</p>` : ""}
     </a>
     <button class="star" type="button" data-n="${esc(t.name)}" aria-pressed="${on}" aria-label="${esc(t.name)}, 자주 쓰는 것에 ${on ? "빼기" : "넣기"}">${starSvg}</button>
