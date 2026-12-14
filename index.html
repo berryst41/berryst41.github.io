@@ -56,18 +56,30 @@ h1{margin:0;font:400 clamp(40px,6vw,56px)/1 "Black Han Sans",sans-serif;text-sha
 #clear[hidden]{display:none}
 
 /* ---------- 자주 쓰는 것 선반 ---------- */
-.shelf{background:var(--shelf);padding-top:12px;padding-bottom:12px;border-bottom:1px solid var(--line)}
-.shelf .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
-.shelf h2{font:400 19px/1.2 "Black Han Sans",sans-serif;margin:0;display:flex;align-items:center;gap:6px}
-.shelf h2 svg{width:20px;height:20px;color:var(--seed)}
+.shelf{background:var(--shelf);padding-top:16px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.shelf h2{font:400 20px/1.2 "Black Han Sans",sans-serif;margin:0 0 12px;display:flex;align-items:center;gap:6px}
+.shelf h2 svg{width:22px;height:22px;color:var(--seed)}
 .shelf h2 svg path{fill:currentColor}
-#fav{flex:1}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips a{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 16px;border-radius:999px;
-  background:var(--open);color:#fff;font-weight:700;text-decoration:none}
-.chips a.dl{background:transparent;color:var(--leaf);border:2px solid var(--leaf)}
+.shelf h2 b{font:500 15px "IBM Plex Sans KR",sans-serif;color:var(--sub);margin-left:2px}
+/* 폰 홈 화면처럼: 큰 아이콘 + 아래 이름 */
+.apps{display:flex;flex-wrap:wrap;gap:14px 6px;margin:0;padding:0;list-style:none}
+.app{width:92px;display:flex;flex-direction:column;align-items:center;gap:6px;padding:4px 2px;border-radius:14px;
+  text-decoration:none;text-align:center}
+.app .big{position:relative;width:60px;height:60px;border-radius:18px;display:grid;place-items:center;font-size:30px;line-height:1;
+  background:var(--bg);border:2px solid color-mix(in srgb,var(--c) 45%,transparent);
+  box-shadow:0 3px 0 color-mix(in srgb,var(--c) 30%,transparent)}
+.app .dlb{position:absolute;right:-6px;bottom:-6px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;
+  background:var(--leaf);color:var(--bg);font-size:13px;font-weight:700;border:2px solid var(--shelf)}
+.app span.nm{font-size:13.5px;font-weight:700;line-height:1.3}
+.app:hover .nm{color:var(--open)}
+@media(prefers-reduced-motion:no-preference){.app .big{transition:transform .15s}.app:hover .big{transform:translateY(-2px)}}
+/* 비어 있을 때: 점선 빈자리 */
+.empty-shelf{display:flex;align-items:center;flex-wrap:wrap;gap:12px 16px}
+.ghosts{display:flex;gap:10px}
+.ghosts i{width:52px;height:52px;border-radius:16px;border:2px dashed color-mix(in srgb,var(--open) 35%,transparent);
+  display:grid;place-items:center;font-style:normal;color:color-mix(in srgb,var(--open) 45%,transparent);font-size:20px}
 .hint{margin:0;color:var(--sub);font-size:15px}
-
+.g-업무{--c:var(--c-work)}.g-수업{--c:var(--c-class)}.g-장난감{--c:var(--c-toy)}
 /* ---------- 분류 고르기 ---------- */
 nav{display:flex;flex-wrap:wrap;gap:6px;padding-block:14px 6px}
 nav button{font:500 16px "IBM Plex Sans KR",sans-serif;border:0;background:none;color:var(--sub);
@@ -148,7 +160,7 @@ footer a{font-weight:700;color:var(--ink)}
 
 <section class="shelf band" aria-labelledby="favTitle">
   <div class="wrap">
-    <h2 id="favTitle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg>자주 쓰는 것</h2>
+    <h2 id="favTitle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg>자주 쓰는 것<b id="favCount"></b></h2>
     <div id="fav"></div>
   </div>
 </section>
@@ -175,7 +187,7 @@ footer a{font-weight:700;color:var(--ink)}
    새 도구를 넣는 법: 아래 { ... }, 한 덩어리를 복사해서 맨 끝에 붙이고 내용을 바꿔요.
 
    name  : 도구 이름
-   icon  : (없어도 됨) 이름 옆 그림. 이모지 하나 (예: "⏱️")
+   icon  : 이름 옆 그림. 하는 일에 어울리는 이모지 하나 (예: "⏱️"). 빼면 이름 첫 글자가 나와요
    desc  : 무엇을 하는지 한 줄 설명
    group : 분류. "업무" / "수업" / "장난감" 중 하나 (새 이름을 쓰면 새 분류가 생겨요)
    kind  : 여는 방식. "web"(웹에서 바로) / "zip"(윈도우 프로그램 받기)
@@ -308,9 +320,16 @@ const row = t => {
 // 위쪽 선반: 별표 누른 도구를 큰 버튼으로 (누르면 바로 열림)
 const drawFav = () => {
   const f = MY_TOOLS.filter(t => stars.includes(t.name));
+  document.getElementById("favCount").textContent = f.length ? `${f.length}개` : "";
   $fav.innerHTML = f.length
-    ? `<div class="chips">${f.map(t => `<a class="${(KIND[t.kind] || KIND.web).dl ? "dl" : ""}" href="${esc(t.url)}"><span aria-hidden="true">${icon(t)}</span>${esc(t.name)}</a>`).join("")}</div>`
-    : `<p class="hint">아래에서 ☆를 누르면 그 도구가 여기 모여요. 이 기기에만 기억돼요.</p>`;
+    ? `<ul class="apps">${f.map(t => {
+        const k = KIND[t.kind] || KIND.web;
+        return `<li><a class="app g-${esc(t.group)}" href="${esc(t.url)}"${k.dl ? ` title="${esc(k.tag.slice(2))}"` : ""}>
+          <span class="big" aria-hidden="true">${icon(t)}${k.dl ? `<span class="dlb">⬇</span>` : ""}</span>
+          <span class="nm">${esc(t.name)}${k.dl ? `<span style="position:absolute;left:-9999px"> (받기)</span>` : ""}</span></a></li>`;
+      }).join("")}</ul>`
+    : `<div class="empty-shelf"><div class="ghosts" aria-hidden="true"><i>☆</i><i>☆</i><i>☆</i></div>
+        <p class="hint">아래 도구의 ☆를 누르면 여기 담겨요. 이 기기에만 기억돼요.</p></div>`;
 };
 
 // 아래 목록: 검색어·분류에 맞는 것만, 분류마다 한 칸씩
