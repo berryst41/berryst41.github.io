@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>딸기농장 바로가기</title>
+<meta name="claude:search" content="직접 만든 웹 도구와 프로그램을 한곳에 모은 바로가기 페이지입니다. 이름으로 검색하고, 업무·수업·장난감으로 골라 보고, 자주 쓰는 것은 별표로 맨 위에 고정합니다. 딸기색 띠 아래 카드마다 열기 버튼과 설명 링크가 있는 런처, 북마크 모음 같은 페이지입니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --red:#e0364f;--deep:#b51d3a;--leaf:#2f8f4e;--cream:#fff6f2;
+  --bg:light-dark(#ffffff,#1a1214);--ink:light-dark(#2a1418,#f7e9eb);--sub:light-dark(#6b5458,#c9aeb3);
+  --card:light-dark(#fff6f4,#2a1c1f);--line:light-dark(#f1d6da,#45292f);
+  --work:light-dark(#2457c5,#8fb0ff);--class:light-dark(#2f8f4e,#7fd39a);--toy:light-dark(#c4561d,#ffab7a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+
+/* 위쪽 딸기색 띠 */
+header{background:var(--red);color:#fff;padding-top:clamp(22px,4vw,44px);padding-bottom:clamp(20px,3vw,32px);position:relative;overflow:hidden}
+header .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 24px;align-items:center}
+h1{font:400 clamp(34px,6vw,52px)/1.05 "Jua",sans-serif;margin:0}
+header p{margin:6px 0 0;opacity:.92}
+.berry{width:clamp(70px,14vw,120px);height:auto;grid-row:span 2}
+.find{grid-column:1/-1;display:flex;gap:8px;margin-top:8px}
+#q{flex:1;font:inherit;font-size:17px;padding:12px 16px;border-radius:14px;border:0;background:#fff;color:#2a1418;min-height:48px}
+#q:focus-visible{outline:3px solid #ffd2da;outline-offset:2px}
+#clear{font:inherit;border:0;border-radius:14px;padding:0 16px;background:var(--deep);color:#fff;min-height:48px;cursor:pointer}
+
+/* 분류 버튼 */
+nav{display:flex;flex-wrap:wrap;gap:8px;padding-block:16px}
+nav button{font:600 15px "Noto Sans KR",sans-serif;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 16px;min-height:44px;cursor:pointer}
+nav button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+nav button:focus-visible,.card a:focus-visible,.star:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+
+/* 카드 목록 */
+main{padding-bottom:40px}
+h2{font:400 26px/1.2 "Jua",sans-serif;margin:22px 0 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;display:grid;grid-template-columns:48px minmax(0,1fr) 44px;gap:4px 12px;align-items:start}
+.tile{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font:400 22px "Jua",sans-serif;color:#fff}
+.g-업무 .tile{background:var(--work)}.g-수업 .tile{background:var(--class)}.g-장난감 .tile{background:var(--toy)}
+:root .tile{color:var(--bg)}
+.card h3{margin:0;font-size:17px;line-height:1.35}
+.card .d{margin:2px 0 0;color:var(--sub);font-size:14.5px;grid-column:2/4}
+.kind{display:inline-block;font-size:13px;font-weight:600;padding:1px 8px;border-radius:999px;border:1px solid var(--line);color:var(--sub);margin-top:4px}
+.note{color:var(--deep);font-size:13.5px;font-weight:600;grid-column:2/4}
+:root[data-theme=dark] .note{color:#ff8fa3}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .note{color:#ff8fa3}}
+.acts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.acts a{text-decoration:none;font-weight:600;border-radius:12px;padding:10px 16px;min-height:44px;display:inline-flex;align-items:center}
+.open{background:var(--red);color:#fff;flex:1;justify-content:center}
+.more{border:1px solid var(--line);color:var(--ink)}
+.star{border:0;background:none;width:44px;height:44px;border-radius:12px;cursor:pointer;color:var(--sub);display:grid;place-items:center}
+.star svg{width:26px;height:26px}
+.star[aria-pressed=true]{color:#f2a900}
+.star[aria-pressed=true] path{fill:currentColor}
+.empty{padding:30px 0;color:var(--sub)}
+footer{border-top:1px solid var(--line);padding-block:20px 32px;color:var(--sub);font-size:14px}
+footer a{font-weight:600}
+@media(prefers-reduced-motion:no-preference){.card{transition:transform .15s}.card:hover{transform:translateY(-2px)}}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap">
+    <div>
+      <h1>딸기농장 바로가기</h1>
+      <p>제가 만든 도구를 어느 기기에서든 여기서 바로 열어요.</p>
+    </div>
+    <svg class="berry" viewBox="0 0 120 130" aria-hidden="true">
+      <ellipse cx="62" cy="122" rx="38" ry="6" fill="#000" opacity=".15"/>
+      <path d="M60 30c30 0 52 14 50 40-2 30-28 54-50 54S12 100 10 70C8 44 30 30 60 30z" fill="#ff5a73"/>
+      <path d="M60 30c30 0 52 14 50 40-2 30-28 54-50 54 12-12 26-36 24-62-1-14-10-26-24-32z" fill="#c8213f"/>
+      <path d="M28 46c6-8 16-12 26-12" stroke="#ffc2cc" stroke-width="6" stroke-linecap="round" fill="none"/>
+      <g fill="#ffe08a"><ellipse cx="38" cy="62" rx="2.6" ry="4"/><ellipse cx="58" cy="58" rx="2.6" ry="4"/><ellipse cx="80" cy="62" rx="2.6" ry="4"/><ellipse cx="46" cy="82" rx="2.6" ry="4"/><ellipse cx="70" cy="82" rx="2.6" ry="4"/><ellipse cx="90" cy="80" rx="2.6" ry="4"/><ellipse cx="58" cy="102" rx="2.6" ry="4"/><ellipse cx="30" cy="80" rx="2.6" ry="4"/><ellipse cx="78" cy="100" rx="2.6" ry="4"/></g>
+      <path d="M60 34c-10-2-22-8-26-16 10 0 18 2 24 8-2-8 0-16 4-22 4 6 5 14 3 22 6-6 14-8 24-8-4 8-16 14-29 16z" fill="#3aa35d"/>
+      <path d="M60 34c-2-6-1-18 2-28 4 6 5 14 3 22z" fill="#1f7a40"/>
+    </svg>
+    <form class="find" id="findForm" role="search">
+      <label for="q" style="position:absolute;left:-9999px">도구 찾기</label>
+      <input id="q" type="search" placeholder="이름이나 하는 일로 찾기 (예: 타이머)" autocomplete="off">
+      <button type="button" id="clear">지우기</button>
+    </form>
+  </div>
+</header>
+
+<div class="band">
+  <div class="wrap">
+    <nav id="tabs" aria-label="분류"></nav>
+    <main id="list"></main>
+  </div>
+</div>
+
+<footer class="band">
+  <div class="wrap">
+    새 도구를 넣으려면 이 파일 아래쪽 <b>MY_TOOLS</b> 목록에 한 줄을 더하면 돼요.
+    · 원본 저장소: <a href="https://github.com/berryst41/school">school</a>, <a href="https://github.com/berryst41/toy-store">toy-store</a>
+  </div>
+</footer>
+
+<script>
+{
+/* =====================================================================
+   ★ 여기만 고치면 돼요 ★  내 도구 목록 (MY_TOOLS)
+   ---------------------------------------------------------------------
+   새 도구를 넣는 법: 아래 { ... }, 한 덩어리를 복사해서 맨 끝에 붙이고 내용을 바꿔요.
+
+   name  : 도구 이름
+   desc  : 무엇을 하는지 한 줄 설명
+   group : 분류. "업무" / "수업" / "장난감" 중 하나 (새 이름을 쓰면 새 분류가 생겨요)
+   kind  : 여는 방식. "web"(웹에서 바로) / "zip"(윈도우 프로그램 받기)
+           / "ext"(크롬 확장 받기) / "apk"(안드로이드 앱 받기)
+   url   : [열기] 버튼을 눌렀을 때 갈 주소
+   info  : (없어도 됨) [설명] 버튼 주소. 보통 깃허브 설명 페이지
+   note  : (없어도 됨) 빨간 글씨로 보일 주의 사항
+   extra : (없어도 됨) 버튼을 더 달고 싶을 때 [{label:"버튼 이름", url:"주소"}]
+
+   주의: 줄 끝 쉼표(,)와 따옴표("")를 빠뜨리면 페이지가 안 나와요.
+   ===================================================================== */
+const S = "https://berryst41.github.io/school/";        // school 저장소 웹 주소 (줄여 쓰기용)
+const T = "https://berryst41.github.io/toy-store/";     // toy-store 저장소 웹 주소
+const GS = "https://github.com/berryst41/school/";       // school 설명·받기 주소
+const GT = "https://github.com/berryst41/toy-store/";    // toy-store 설명·받기 주소
+
+const MY_TOOLS = [
+  // ---------- 업무에 쓰는 도구 ----------
+  { name:"2학기 학생부 담임 체크리스트", group:"업무", kind:"web",
+    desc:"학교생활기록부 기재 요령과 담임이 챙길 일을 체크하며 봐요",
+    url:"https://claude.ai/artifact/NG4MVzCp2F7qEiCSRdMEnc" },
+  { name:"처음 써 보는 Claude", group:"업무", kind:"web",
+    desc:"AI가 처음인 선생님을 위한 Claude 안내서",
+    url:S+"docs/claude-guide.html", info:GS+"tree/main/docs/claude-guide" },
+  { name:"깃허브 첫걸음", group:"업무", kind:"web",
+    desc:"깃허브가 처음인 선생님을 위한 안내서",
+    url:S+"docs/github-guide.html", info:GS+"tree/main/docs/github-guide" },
+  { name:"품의작성 도우미", group:"업무", kind:"ext",
+    desc:"쇼핑몰 장바구니를 읽어 에듀파인 품의 제목·본문·품목내역에 넣어요",
+    url:GS+"raw/main/pumui/pumui-extension.zip", info:GS+"tree/main/pumui" },
+  { name:"PDF 합본 도우미", group:"업무", kind:"zip",
+    desc:"한글·엑셀·PDF 파일을 번호 순서대로 인쇄용 PDF 하나로 묶어요",
+    url:GS+"raw/main/pdf-merge/pdf-merge.zip", info:GS+"tree/main/pdf-merge" },
+  { name:"메인 모니터로 열기", group:"업무", kind:"zip",
+    desc:"듀얼 모니터에서 한글·엑셀·브라우저가 골라 둔 모니터에 열려요",
+    url:GS+"raw/main/main-monitor/main-monitor.zip", info:GS+"tree/main/main-monitor" },
+  { name:"쿨메신저 비서", group:"업무", kind:"zip",
+    desc:"쿨메신저 쪽지를 AI가 할 일·적을 것·기억할 것으로 정리해 줘요",
+    url:GS+"raw/main/cool-ai/cool-ai.zip", info:GS+"tree/main/cool-ai" },
+
+  // ---------- 수업에 쓰는 도구 ----------
+  { name:"자료 공유 사이트", group:"수업", kind:"web",
+    desc:"사진·영상·파일을 QR코드로 학생들과 주고받아요",
+    url:S+"share/", info:GS+"tree/main/share" },
+  { name:"폭탄원숭이", group:"수업", kind:"web",
+    desc:"3명이 협동해서 폭탄을 해체하는 장애이해교육 게임",
+    url:S, info:GS+"tree/main/bomb-monkey" },
+  { name:"마니또 뽑기", group:"수업", kind:"web",
+    desc:"아이들이 한 명씩 버튼을 눌러 마니또를 뽑아요",
+    url:S+"manitto/", info:GS+"tree/main/manitto" },
+  { name:"협동화 메이커", group:"수업", kind:"web",
+    desc:"그림을 여러 장으로 쪼개 PDF로 만들고, 칠한 그림을 다시 합쳐요",
+    url:S+"coop-art/", info:GS+"tree/main/coop-art" },
+  { name:"이동 타이머", group:"수업", kind:"web",
+    desc:"정해 둔 시간마다 \"이동하세요!\"를 목소리로 알려 줘요",
+    url:S+"move-timer/", info:GS+"tree/main/move-timer" },
+  { name:"경찰과 악당 역할 뽑기", group:"수업", kind:"web",
+    desc:"역할을 한 명씩 몰래 보여 주고, 다 나누면 놀이 타이머가 나와요",
+    url:S+"police-villain/", info:GS+"tree/main/police-villain" },
+
+  // ---------- 장난감 (내가 쓰려고 만든 것) ----------
+  { name:"AI 딸기", group:"장난감", kind:"web",
+    desc:"정리·주문을 맡기고 할 일을 챙겨 주는 나만의 AI 에이전트",
+    url:T+"AI%EB%94%B8%EA%B8%B0/", info:GT+"tree/main/AI%EB%94%B8%EA%B8%B0" },
+  { name:"AI 비서", group:"장난감", kind:"web",
+    desc:"일정·할 일, 쿨메신저 할 일, 궁금한 것까지 말로 시키는 AI 비서",
+    url:T+"ai/", info:GT+"tree/main/AI-%EB%B9%84%EC%84%9C",
+    extra:[{label:"캘린더 다리 앱 받기", url:GT+"releases/download/calendar-bridge/calendar-bridge.apk"}] },
+  { name:"저장 정리 비서", group:"장난감", kind:"web",
+    desc:"인스타에 저장한 릴스·피드를 AI가 맛집·레시피·여행·쇼핑으로 정리해요",
+    url:T+"%EC%A0%80%EC%9E%A5-%EC%A0%95%EB%A6%AC-%EB%B9%84%EC%84%9C/",
+    info:GT+"tree/main/%EC%A0%80%EC%9E%A5-%EC%A0%95%EB%A6%AC-%EB%B9%84%EC%84%9C" },
+  { name:"클로드 공부 노트", group:"장난감", kind:"web",
+    desc:"인스타·블로그에서 본 클로드 글을 핵심만 카드로 쌓아 둬요",
+    url:T+"%ED%81%B4%EB%A1%9C%EB%93%9C-%EA%B3%B5%EB%B6%80-%EB%85%B8%ED%8A%B8/",
+    info:GT+"tree/main/%ED%81%B4%EB%A1%9C%EB%93%9C-%EA%B3%B5%EB%B6%80-%EB%85%B8%ED%8A%B8" },
+  { name:"방탈출 예약 도우미", group:"장난감", kind:"ext",
+    desc:"예약이 열리는 순간 맞춰 새로고침하고 테마·날짜·시간을 골라 줘요",
+    url:GT+"raw/main/%EB%B0%A9%ED%83%88%EC%B6%9C-%EC%98%88%EC%95%BD-%EB%8F%84%EC%9A%B0%EB%AF%B8/%EB%B0%A9%ED%83%88%EC%B6%9C%EC%98%88%EC%95%BD%EB%8F%84%EC%9A%B0%EB%AF%B8.zip",
+    info:GT+"tree/main/%EB%B0%A9%ED%83%88%EC%B6%9C-%EC%98%88%EC%95%BD-%EB%8F%84%EC%9A%B0%EB%AF%B8" },
+  { name:"버스 취소표 알리미", group:"장난감", kind:"ext",
+    desc:"매진된 고속버스에 빈자리가 나면 소리·알림으로 알려 줘요",
+    url:GT+"raw/main/%EB%B2%84%EC%8A%A4-%EC%B7%A8%EC%86%8C%ED%91%9C-%EC%95%8C%EB%A6%AC%EB%AF%B8/%EB%B2%84%EC%8A%A4%EC%B7%A8%EC%86%8C%ED%91%9C%EC%95%8C%EB%A6%AC%EB%AF%B8.zip",
+    info:GT+"tree/main/%EB%B2%84%EC%8A%A4-%EC%B7%A8%EC%86%8C%ED%91%9C-%EC%95%8C%EB%A6%AC%EB%AF%B8" },
+];
+/* ==================== 목록 끝. 아래는 고치지 않아도 돼요 ==================== */
+
+// 여는 방식별 표시 글자
+const KIND = {
+  web:{tag:"웹에서 바로", btn:"열기"},
+  zip:{tag:"윈도우 프로그램 · PC에서 받기", btn:"받기"},
+  ext:{tag:"크롬 확장 · PC에서 받기", btn:"받기"},
+  apk:{tag:"안드로이드 앱", btn:"받기"},
+};
+
+// 글자를 안전하게 바꿔 주는 함수 (목록에 < > 같은 글자가 있어도 화면이 깨지지 않게)
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+// 별표(자주 쓰는 것)는 이 기기 브라우저에 저장돼요. 기기마다 따로예요.
+let stars = [];
+try { stars = JSON.parse(localStorage.getItem("ddalgi-stars") || "[]"); } catch (e) { stars = []; }
+const saveStars = () => { try { localStorage.setItem("ddalgi-stars", JSON.stringify(stars)); } catch (e) {} };
+
+const groups = ["전체", ...new Set(MY_TOOLS.map(t => t.group))];
+let tab = "전체";
+const $q = document.getElementById("q"), $list = document.getElementById("list"), $tabs = document.getElementById("tabs");
+
+const starSvg = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>';
+
+// 카드 한 장 만들기
+const card = t => {
+  const k = KIND[t.kind] || KIND.web, on = stars.includes(t.name);
+  const btns = [`<a class="open" href="${esc(t.url)}">${k.btn}</a>`]
+    .concat((t.extra || []).map(x => `<a class="more" href="${esc(x.url)}">${esc(x.label)}</a>`))
+    .concat(t.info ? [`<a class="more" href="${esc(t.info)}">설명</a>`] : []);
+  return `<article class="card g-${esc(t.group)}">
+    <div class="tile" aria-hidden="true">${esc(t.name.trim()[0])}</div>
+    <div><h3>${esc(t.name)}</h3><span class="kind">${k.tag}</span></div>
+    <button class="star" type="button" data-n="${esc(t.name)}" aria-pressed="${on}" aria-label="${esc(t.name)} 자주 쓰는 것에 ${on ? "빼기" : "넣기"}">${starSvg}</button>
+    <p class="d">${esc(t.desc)}</p>
+    ${t.note ? `<div class="note">${esc(t.note)}</div>` : ""}
+    <div class="acts">${btns.join("")}</div>
+  </article>`;
+};
+
+// 화면 그리기: 검색어·분류에 맞는 것만, 별표 붙은 건 맨 위에
+const draw = () => {
+  $tabs.innerHTML = groups.map(g => `<button type="button" aria-pressed="${g === tab}" data-g="${esc(g)}">${esc(g)}</button>`).join("");
+  const words = $q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const hit = MY_TOOLS.filter(t =>
+    (tab === "전체" || t.group === tab) &&
+    words.every(w => (t.name + " " + t.desc + " " + t.group).toLowerCase().includes(w)));
+  const fav = hit.filter(t => stars.includes(t.name));
+  let html = "";
+  if (fav.length) html += `<h2>자주 쓰는 것</h2><div class="grid">${fav.map(card).join("")}</div>`;
+  const rest = hit.filter(t => !stars.includes(t.name));
+  const gs = tab === "전체" ? groups.slice(1) : [tab];
+  for (const g of gs) {
+    const items = rest.filter(t => t.group === g);
+    if (items.length) html += `<h2>${esc(g)}</h2><div class="grid">${items.map(card).join("")}</div>`;
+  }
+  $list.innerHTML = html || `<p class="empty">찾는 도구가 없어요. 다른 말로 찾아보세요.</p>`;
+};
+
+$q.addEventListener("input", draw);
+document.getElementById("findForm").addEventListener("submit", e => e.preventDefault());
+document.getElementById("clear").addEventListener("click", () => { $q.value = ""; draw(); $q.focus(); });
+$tabs.addEventListener("click", e => { const b = e.target.closest("button"); if (b) { tab = b.dataset.g; draw(); } });
+$list.addEventListener("click", e => {
+  const b = e.target.closest(".star"); if (!b) return;
+  const n = b.dataset.n;
+  stars = stars.includes(n) ? stars.filter(x => x !== n) : [...stars, n];
+  saveStars(); draw();
+});
+draw();
+}
+</script>
+</body>
+</html>
