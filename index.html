@@ -4,67 +4,101 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>딸기농장 바로가기</title>
-<meta name="claude:search" content="직접 만든 웹 도구와 프로그램을 한곳에 모은 바로가기 페이지입니다. 이름으로 검색하고, 업무·수업·장난감으로 골라 보고, 자주 쓰는 것은 별표로 맨 위에 고정합니다. 딸기색 띠 아래 카드마다 열기 버튼과 설명 링크가 있는 런처, 북마크 모음 같은 페이지입니다.">
+<meta name="claude:search" content="직접 만든 웹 도구와 프로그램을 한곳에 모은 바로가기 페이지입니다. 이름으로 검색하고, 업무·수업·장난감으로 골라 보고, 별표를 누른 도구는 맨 위 선반에 모아 한 번에 엽니다. 딸기 껍질처럼 씨앗 무늬가 있는 빨간 간판 아래 도구가 한 줄씩 놓인 런처, 북마크 모음 같은 페이지입니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
+/* ---------- 색 (밝은 화면, 어두운 화면) ---------- */
 :root{color-scheme:light dark;
-  --red:#e0364f;--deep:#b51d3a;--leaf:#2f8f4e;--cream:#fff6f2;
-  --bg:light-dark(#ffffff,#1a1214);--ink:light-dark(#2a1418,#f7e9eb);--sub:light-dark(#6b5458,#c9aeb3);
-  --card:light-dark(#fff6f4,#2a1c1f);--line:light-dark(#f1d6da,#45292f);
-  --work:light-dark(#2457c5,#8fb0ff);--class:light-dark(#2f8f4e,#7fd39a);--toy:light-dark(#c4561d,#ffab7a)}
+  --berry:#d7263d;           /* 딸기 빨강: 간판, 바로 열기 버튼 */
+  --berry-deep:#9e1530;      /* 진한 딸기: 간판 그림자 */
+  --seed:#f6c343;            /* 씨앗 노랑: 별표 */
+  --bg:light-dark(#ffffff,#1c0a0f);
+  --ink:light-dark(#2b0f14,#fbe9ec);
+  --sub:light-dark(#76545b,#d1aab2);
+  --shelf:light-dark(#fff0f2,#2c121a);
+  --line:light-dark(#f0d3d8,#4a1e28);
+  --leaf:light-dark(#1f6b3a,#7fd49a);
+  --open:light-dark(#d7263d,#ff5469)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans KR",system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
 .band{padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
+.wrap{max-width:1100px;margin:0 auto}
+:focus-visible{outline:3px solid var(--seed);outline-offset:2px}
 
-/* 위쪽 딸기색 띠 */
-header{background:var(--red);color:#fff;padding-top:clamp(22px,4vw,44px);padding-bottom:clamp(20px,3vw,32px);position:relative;overflow:hidden}
-header .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 24px;align-items:center}
-h1{font:400 clamp(34px,6vw,52px)/1.05 "Jua",sans-serif;margin:0}
-header p{margin:6px 0 0;opacity:.92}
-.berry{width:clamp(70px,14vw,120px);height:auto;grid-row:span 2}
-.find{grid-column:1/-1;display:flex;gap:8px;margin-top:8px}
-#q{flex:1;font:inherit;font-size:17px;padding:12px 16px;border-radius:14px;border:0;background:#fff;color:#2a1418;min-height:48px}
-#q:focus-visible{outline:3px solid #ffd2da;outline-offset:2px}
-#clear{font:inherit;border:0;border-radius:14px;padding:0 16px;background:var(--deep);color:#fff;min-height:48px;cursor:pointer}
+/* ---------- 간판: 딸기 껍질 (빨간 바탕 + 씨앗 무늬) ---------- */
+header{color:#fff;position:relative;padding-top:clamp(36px,6vw,72px);padding-bottom:clamp(28px,4vw,48px);
+  background:
+    radial-gradient(ellipse 3px 5px at 20px 18px,#ffd56b 98%,transparent) 0 0/56px 48px,
+    radial-gradient(ellipse 3px 5px at 48px 42px,#ffd56b 98%,transparent) 0 0/56px 48px,
+    var(--berry)}
+header::before{content:"";position:absolute;left:0;right:0;top:0;height:18px;
+  background:radial-gradient(circle at 12px -4px,#2f8f4e 14px,transparent 15px) 0 0/24px 18px}
+header .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:8px 20px}
+h1{margin:0;font:400 clamp(56px,13vw,120px)/.95 "Black Han Sans",sans-serif;letter-spacing:-.01em;
+  text-shadow:0 4px 0 var(--berry-deep)}
+.lead{margin:12px 0 0;font-size:clamp(16px,2.2vw,19px);font-weight:500}
+.berry{width:clamp(84px,17vw,168px);height:auto;margin-bottom:-6px}
+.find{grid-column:1/-1;position:relative;margin-top:clamp(18px,3vw,28px)}
+#q{width:100%;font:500 17px "IBM Plex Sans KR",sans-serif;padding:14px 92px 14px 18px;border:0;border-radius:16px;
+  background:#fff;color:#2b0f14;min-height:54px;box-shadow:0 5px 0 var(--berry-deep)}
+#q::placeholder{color:#9b7a80}
+#clear{position:absolute;right:8px;top:8px;height:38px;padding:0 14px;border:0;border-radius:11px;
+  font:500 15px "IBM Plex Sans KR",sans-serif;background:#fff0f2;color:#9e1530;cursor:pointer}
+#clear[hidden]{display:none}
 
-/* 분류 버튼 */
-nav{display:flex;flex-wrap:wrap;gap:8px;padding-block:16px}
-nav button{font:600 15px "Noto Sans KR",sans-serif;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 16px;min-height:44px;cursor:pointer}
-nav button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-nav button:focus-visible,.card a:focus-visible,.star:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+/* ---------- 자주 쓰는 것 선반 ---------- */
+.shelf{background:var(--shelf);padding-top:18px;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.shelf h2{font:400 22px/1.2 "Black Han Sans",sans-serif;margin:0 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips a{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:10px 18px;border-radius:999px;
+  background:var(--open);color:#fff;font-weight:700;text-decoration:none}
+.chips a.dl{background:transparent;color:var(--leaf);border:2px solid var(--leaf)}
+.hint{margin:0;color:var(--sub)}
 
-/* 카드 목록 */
-main{padding-bottom:40px}
-h2{font:400 26px/1.2 "Jua",sans-serif;margin:22px 0 10px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:12px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;display:grid;grid-template-columns:48px minmax(0,1fr) 44px;gap:4px 12px;align-items:start}
-.tile{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font:400 22px "Jua",sans-serif;color:#fff}
-.g-업무 .tile{background:var(--work)}.g-수업 .tile{background:var(--class)}.g-장난감 .tile{background:var(--toy)}
-:root .tile{color:var(--bg)}
-.card h3{margin:0;font-size:17px;line-height:1.35}
-.card .d{margin:2px 0 0;color:var(--sub);font-size:14.5px;grid-column:2/4}
-.kind{display:inline-block;font-size:13px;font-weight:600;padding:1px 8px;border-radius:999px;border:1px solid var(--line);color:var(--sub);margin-top:4px}
-.note{color:var(--deep);font-size:13.5px;font-weight:600;grid-column:2/4}
-:root[data-theme=dark] .note{color:#ff8fa3}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .note{color:#ff8fa3}}
-.acts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-.acts a{text-decoration:none;font-weight:600;border-radius:12px;padding:10px 16px;min-height:44px;display:inline-flex;align-items:center}
-.open{background:var(--red);color:#fff;flex:1;justify-content:center}
-.more{border:1px solid var(--line);color:var(--ink)}
-.star{border:0;background:none;width:44px;height:44px;border-radius:12px;cursor:pointer;color:var(--sub);display:grid;place-items:center}
+/* ---------- 분류 고르기 ---------- */
+nav{display:flex;flex-wrap:wrap;gap:6px;padding-block:18px 4px}
+nav button{font:500 16px "IBM Plex Sans KR",sans-serif;border:0;background:none;color:var(--sub);
+  padding:8px 14px;min-height:44px;border-radius:12px;cursor:pointer}
+nav button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+nav b{font-weight:400;opacity:.7;margin-left:4px}
+
+/* ---------- 도구 목록: 한 줄에 하나씩 ---------- */
+main{padding-bottom:48px}
+.group h2{font:400 26px/1.2 "Black Han Sans",sans-serif;margin:28px 0 4px}
+.rows{list-style:none;margin:0;padding:0}
+.row{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:2px 10px;align-items:center;
+  padding:14px 0;border-bottom:1px solid var(--line)}
+.row h3{margin:0;font-size:18px;font-weight:700;line-height:1.35}
+.row p{margin:2px 0 0;color:var(--sub);font-size:15px;max-width:60ch}
+.row .note{color:var(--open);font-weight:500}
+.acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.acts a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 16px;border-radius:12px;
+  font-weight:700;text-decoration:none;white-space:nowrap}
+.go{background:var(--open);color:#fff}
+.go.dl{background:transparent;color:var(--leaf);border:2px solid var(--leaf)}
+.acts a.more{color:var(--sub);font-weight:500}
+.acts a.more:hover{color:var(--ink)}
+.star{width:44px;height:44px;border:0;background:none;border-radius:12px;cursor:pointer;color:var(--line);display:grid;place-items:center}
 .star svg{width:26px;height:26px}
-.star[aria-pressed=true]{color:#f2a900}
-.star[aria-pressed=true] path{fill:currentColor}
-.empty{padding:30px 0;color:var(--sub)}
-footer{border-top:1px solid var(--line);padding-block:20px 32px;color:var(--sub);font-size:14px}
-footer a{font-weight:600}
-@media(prefers-reduced-motion:no-preference){.card{transition:transform .15s}.card:hover{transform:translateY(-2px)}}
+.star path{fill:currentColor}
+.star[aria-pressed=true]{color:var(--seed)}
+.star:hover{color:var(--seed)}
+.empty{padding:32px 0;color:var(--sub)}
+@media(max-width:640px){
+  .row{grid-template-columns:44px minmax(0,1fr)}
+  .acts{grid-column:2;justify-content:flex-start;margin-top:6px}
+}
+footer{border-top:1px solid var(--line);padding-block:20px 36px;color:var(--sub);font-size:14px}
+footer a{font-weight:700;color:var(--ink)}
+
+/* 별표 누를 때만 살짝 튀는 움직임 (움직임 줄이기 설정이면 끔) */
+@media(prefers-reduced-motion:no-preference){.star[aria-pressed=true] svg{animation:pop .25s ease-out}}
+@keyframes pop{50%{transform:scale(1.3)}}
 </style>
 </head>
 <body>
@@ -72,25 +106,32 @@ footer a{font-weight:600}
 <header class="band">
   <div class="wrap">
     <div>
-      <h1>딸기농장 바로가기</h1>
-      <p>제가 만든 도구를 어느 기기에서든 여기서 바로 열어요.</p>
+      <h1>딸기농장</h1>
+      <p class="lead">내가 만든 도구를 어느 기기에서든 여기서 열어요</p>
     </div>
     <svg class="berry" viewBox="0 0 120 130" aria-hidden="true">
-      <ellipse cx="62" cy="122" rx="38" ry="6" fill="#000" opacity=".15"/>
-      <path d="M60 30c30 0 52 14 50 40-2 30-28 54-50 54S12 100 10 70C8 44 30 30 60 30z" fill="#ff5a73"/>
-      <path d="M60 30c30 0 52 14 50 40-2 30-28 54-50 54 12-12 26-36 24-62-1-14-10-26-24-32z" fill="#c8213f"/>
-      <path d="M28 46c6-8 16-12 26-12" stroke="#ffc2cc" stroke-width="6" stroke-linecap="round" fill="none"/>
+      <ellipse cx="62" cy="124" rx="36" ry="5" fill="#000" opacity=".18"/>
+      <path d="M60 30c30 0 52 14 50 40-2 30-28 54-50 54S12 100 10 70C8 44 30 30 60 30z" fill="#ff6b80"/>
+      <path d="M60 30c30 0 52 14 50 40-2 30-28 54-50 54 12-12 26-36 24-62-1-14-10-26-24-32z" fill="#b8183a"/>
+      <path d="M26 50c6-9 17-13 28-13" stroke="#ffd0d8" stroke-width="6" stroke-linecap="round" fill="none"/>
       <g fill="#ffe08a"><ellipse cx="38" cy="62" rx="2.6" ry="4"/><ellipse cx="58" cy="58" rx="2.6" ry="4"/><ellipse cx="80" cy="62" rx="2.6" ry="4"/><ellipse cx="46" cy="82" rx="2.6" ry="4"/><ellipse cx="70" cy="82" rx="2.6" ry="4"/><ellipse cx="90" cy="80" rx="2.6" ry="4"/><ellipse cx="58" cy="102" rx="2.6" ry="4"/><ellipse cx="30" cy="80" rx="2.6" ry="4"/><ellipse cx="78" cy="100" rx="2.6" ry="4"/></g>
       <path d="M60 34c-10-2-22-8-26-16 10 0 18 2 24 8-2-8 0-16 4-22 4 6 5 14 3 22 6-6 14-8 24-8-4 8-16 14-29 16z" fill="#3aa35d"/>
       <path d="M60 34c-2-6-1-18 2-28 4 6 5 14 3 22z" fill="#1f7a40"/>
     </svg>
     <form class="find" id="findForm" role="search">
       <label for="q" style="position:absolute;left:-9999px">도구 찾기</label>
-      <input id="q" type="search" placeholder="이름이나 하는 일로 찾기 (예: 타이머)" autocomplete="off">
-      <button type="button" id="clear">지우기</button>
+      <input id="q" type="search" placeholder="찾을 도구 이름이나 하는 일 (예: 타이머)" autocomplete="off">
+      <button type="button" id="clear" hidden>지우기</button>
     </form>
   </div>
 </header>
+
+<section class="shelf band" aria-labelledby="favTitle">
+  <div class="wrap">
+    <h2 id="favTitle">자주 쓰는 것</h2>
+    <div id="fav"></div>
+  </div>
+</section>
 
 <div class="band">
   <div class="wrap">
@@ -101,8 +142,8 @@ footer a{font-weight:600}
 
 <footer class="band">
   <div class="wrap">
-    새 도구를 넣으려면 이 파일 아래쪽 <b>MY_TOOLS</b> 목록에 한 줄을 더하면 돼요.
-    · 원본 저장소: <a href="https://github.com/berryst41/school">school</a>, <a href="https://github.com/berryst41/toy-store">toy-store</a>
+    새 도구는 이 파일의 MY_TOOLS 목록에 한 덩어리를 더하면 나타나요.
+    원본 저장소는 <a href="https://github.com/berryst41/school">school</a>과 <a href="https://github.com/berryst41/toy-store">toy-store</a>예요.
   </div>
 </footer>
 
@@ -118,7 +159,7 @@ footer a{font-weight:600}
    group : 분류. "업무" / "수업" / "장난감" 중 하나 (새 이름을 쓰면 새 분류가 생겨요)
    kind  : 여는 방식. "web"(웹에서 바로) / "zip"(윈도우 프로그램 받기)
            / "ext"(크롬 확장 받기) / "apk"(안드로이드 앱 받기)
-   url   : [열기] 버튼을 눌렀을 때 갈 주소
+   url   : [열기] 또는 [받기] 버튼을 눌렀을 때 갈 주소
    info  : (없어도 됨) [설명] 버튼 주소. 보통 깃허브 설명 페이지
    note  : (없어도 됨) 빨간 글씨로 보일 주의 사항
    extra : (없어도 됨) 버튼을 더 달고 싶을 때 [{label:"버튼 이름", url:"주소"}]
@@ -201,12 +242,12 @@ const MY_TOOLS = [
 ];
 /* ==================== 목록 끝. 아래는 고치지 않아도 돼요 ==================== */
 
-// 여는 방식별 표시 글자
+// 여는 방식별 버튼 글자. web은 빨간 [열기], 나머지는 초록 테두리 받기 버튼
 const KIND = {
-  web:{tag:"웹에서 바로", btn:"열기"},
-  zip:{tag:"윈도우 프로그램 · PC에서 받기", btn:"받기"},
-  ext:{tag:"크롬 확장 · PC에서 받기", btn:"받기"},
-  apk:{tag:"안드로이드 앱", btn:"받기"},
+  web:{btn:"열기", dl:false},
+  zip:{btn:"윈도우용 받기", dl:true},
+  ext:{btn:"크롬 확장 받기", dl:true},
+  apk:{btn:"안드로이드 앱 받기", dl:true},
 };
 
 // 글자를 안전하게 바꿔 주는 함수 (목록에 < > 같은 글자가 있어도 화면이 깨지지 않게)
@@ -219,54 +260,67 @@ const saveStars = () => { try { localStorage.setItem("ddalgi-stars", JSON.string
 
 const groups = ["전체", ...new Set(MY_TOOLS.map(t => t.group))];
 let tab = "전체";
-const $q = document.getElementById("q"), $list = document.getElementById("list"), $tabs = document.getElementById("tabs");
+const $q = document.getElementById("q"), $list = document.getElementById("list"),
+      $tabs = document.getElementById("tabs"), $fav = document.getElementById("fav"),
+      $clear = document.getElementById("clear");
 
-const starSvg = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>';
+const starSvg = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg>';
 
-// 카드 한 장 만들기
-const card = t => {
+// 도구 한 줄 만들기
+const row = t => {
   const k = KIND[t.kind] || KIND.web, on = stars.includes(t.name);
-  const btns = [`<a class="open" href="${esc(t.url)}">${k.btn}</a>`]
-    .concat((t.extra || []).map(x => `<a class="more" href="${esc(x.url)}">${esc(x.label)}</a>`))
+  const btns = [`<a class="go${k.dl ? " dl" : ""}" href="${esc(t.url)}">${k.btn}</a>`]
+    .concat((t.extra || []).map(x => `<a class="go dl" href="${esc(x.url)}">${esc(x.label)}</a>`))
     .concat(t.info ? [`<a class="more" href="${esc(t.info)}">설명</a>`] : []);
-  return `<article class="card g-${esc(t.group)}">
-    <div class="tile" aria-hidden="true">${esc(t.name.trim()[0])}</div>
-    <div><h3>${esc(t.name)}</h3><span class="kind">${k.tag}</span></div>
-    <button class="star" type="button" data-n="${esc(t.name)}" aria-pressed="${on}" aria-label="${esc(t.name)} 자주 쓰는 것에 ${on ? "빼기" : "넣기"}">${starSvg}</button>
-    <p class="d">${esc(t.desc)}</p>
-    ${t.note ? `<div class="note">${esc(t.note)}</div>` : ""}
+  return `<li class="row">
+    <button class="star" type="button" data-n="${esc(t.name)}" aria-pressed="${on}" aria-label="${esc(t.name)}, 자주 쓰는 것에 ${on ? "빼기" : "넣기"}">${starSvg}</button>
+    <div><h3>${esc(t.name)}</h3><p>${esc(t.desc)}</p>${t.note ? `<p class="note">${esc(t.note)}</p>` : ""}</div>
     <div class="acts">${btns.join("")}</div>
-  </article>`;
+  </li>`;
 };
 
-// 화면 그리기: 검색어·분류에 맞는 것만, 별표 붙은 건 맨 위에
+// 위쪽 선반: 별표 누른 도구를 큰 버튼으로 (누르면 바로 열림)
+const drawFav = () => {
+  const f = MY_TOOLS.filter(t => stars.includes(t.name));
+  $fav.innerHTML = f.length
+    ? `<div class="chips">${f.map(t => `<a class="${(KIND[t.kind] || KIND.web).dl ? "dl" : ""}" href="${esc(t.url)}">${esc(t.name)}</a>`).join("")}</div>`
+    : `<p class="hint">아래 목록에서 별을 누르면 그 도구가 여기 모여요. 이 기기에만 기억돼요.</p>`;
+};
+
+// 아래 목록: 검색어·분류에 맞는 것만
 const draw = () => {
-  $tabs.innerHTML = groups.map(g => `<button type="button" aria-pressed="${g === tab}" data-g="${esc(g)}">${esc(g)}</button>`).join("");
   const words = $q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
-  const hit = MY_TOOLS.filter(t =>
-    (tab === "전체" || t.group === tab) &&
-    words.every(w => (t.name + " " + t.desc + " " + t.group).toLowerCase().includes(w)));
-  const fav = hit.filter(t => stars.includes(t.name));
-  let html = "";
-  if (fav.length) html += `<h2>자주 쓰는 것</h2><div class="grid">${fav.map(card).join("")}</div>`;
-  const rest = hit.filter(t => !stars.includes(t.name));
+  $clear.hidden = !words.length;
+  const match = t => words.every(w => (t.name + " " + t.desc + " " + t.group).toLowerCase().includes(w));
+  $tabs.innerHTML = groups.map(g => {
+    const n = MY_TOOLS.filter(t => (g === "전체" || t.group === g) && match(t)).length;
+    return `<button type="button" aria-pressed="${g === tab}" data-g="${esc(g)}">${esc(g)}<b>${n}</b></button>`;
+  }).join("");
   const gs = tab === "전체" ? groups.slice(1) : [tab];
+  let html = "";
   for (const g of gs) {
-    const items = rest.filter(t => t.group === g);
-    if (items.length) html += `<h2>${esc(g)}</h2><div class="grid">${items.map(card).join("")}</div>`;
+    const items = MY_TOOLS.filter(t => t.group === g && match(t));
+    if (items.length) html += `<section class="group"><h2>${esc(g)}</h2><ul class="rows">${items.map(row).join("")}</ul></section>`;
   }
-  $list.innerHTML = html || `<p class="empty">찾는 도구가 없어요. 다른 말로 찾아보세요.</p>`;
+  $list.innerHTML = html || `<p class="empty">"${esc($q.value.trim())}"에 맞는 도구가 없어요. 다른 낱말로 찾아보거나 지우기를 눌러 전체를 보세요.</p>`;
+  drawFav();
 };
 
 $q.addEventListener("input", draw);
-document.getElementById("findForm").addEventListener("submit", e => e.preventDefault());
-document.getElementById("clear").addEventListener("click", () => { $q.value = ""; draw(); $q.focus(); });
+document.getElementById("findForm").addEventListener("submit", e => {
+  e.preventDefault();
+  // 검색 후 엔터: 맞는 도구가 하나뿐이면 바로 열기
+  const one = $list.querySelectorAll(".row");
+  if (one.length === 1) location.href = one[0].querySelector(".go").href;
+});
+$clear.addEventListener("click", () => { $q.value = ""; draw(); $q.focus(); });
 $tabs.addEventListener("click", e => { const b = e.target.closest("button"); if (b) { tab = b.dataset.g; draw(); } });
 $list.addEventListener("click", e => {
   const b = e.target.closest(".star"); if (!b) return;
   const n = b.dataset.n;
   stars = stars.includes(n) ? stars.filter(x => x !== n) : [...stars, n];
   saveStars(); draw();
+  const again = $list.querySelector(`.star[data-n="${CSS.escape(n)}"]`); if (again) again.focus();
 });
 draw();
 }
