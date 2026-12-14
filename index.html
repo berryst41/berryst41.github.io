@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>딸기농장 바로가기</title>
-<meta name="claude:search" content="직접 만든 웹 도구와 프로그램을 한곳에 모은 바로가기 페이지입니다. 이름으로 검색하고, 업무·수업·장난감으로 골라 보고, 별표를 누른 도구는 맨 위 선반에 모아 한 번에 엽니다. 딸기 껍질처럼 씨앗 무늬가 있는 빨간 간판 아래 도구가 한 줄씩 놓인 런처, 북마크 모음 같은 페이지입니다.">
+<meta name="claude:search" content="직접 만든 웹 도구와 프로그램을 한곳에 모은 바로가기 페이지입니다. 이름으로 검색하고, 업무·수업·장난감으로 골라 보고, 별표를 누른 도구는 맨 위 선반에 모아 한 번에 엽니다. 딸기 껍질처럼 씨앗 무늬가 있는 빨간 간판 아래 업무·수업·장난감 세 밭이랑에 도구가 나란히 놓인 런처, 북마크 모음 같은 페이지입니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 /* ---------- 색 (밝은 화면, 어두운 화면) ---------- */
 :root{color-scheme:light dark;
-  --berry:#d7263d;           /* 딸기 빨강: 간판, 바로 열기 버튼 */
+  --berry:#d7263d;           /* 딸기 빨강: 간판 */
   --berry-deep:#9e1530;      /* 진한 딸기: 간판 그림자 */
   --seed:#f6c343;            /* 씨앗 노랑: 별표 */
   --bg:light-dark(#ffffff,#1c0a0f);
@@ -20,80 +20,97 @@
   --shelf:light-dark(#fff0f2,#2c121a);
   --line:light-dark(#f0d3d8,#4a1e28);
   --leaf:light-dark(#1f6b3a,#7fd49a);
-  --open:light-dark(#d7263d,#ff5469)}
+  --open:light-dark(#d7263d,#ff5469);
+  /* 분류 색: 업무=잎, 수업=씨앗, 장난감=딸기 */
+  --c-work:light-dark(#1f7a40,#7fd49a);
+  --c-class:light-dark(#a86a00,#f6c343);
+  --c-toy:light-dark(#d7263d,#ff6b80)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans KR",system-ui,sans-serif;overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans KR",system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
-.band{padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
-.wrap{max-width:1100px;margin:0 auto}
+.band{padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
 :focus-visible{outline:3px solid var(--seed);outline-offset:2px}
 
-/* ---------- 간판: 딸기 껍질 (빨간 바탕 + 씨앗 무늬) ---------- */
-header{color:#fff;position:relative;padding-top:clamp(36px,6vw,72px);padding-bottom:clamp(28px,4vw,48px);
+/* ---------- 간판: 딸기 껍질 (빨간 바탕 + 씨앗 무늬), 낮게 ---------- */
+header{color:#fff;position:relative;padding-top:30px;padding-bottom:22px;
   background:
     radial-gradient(ellipse 3px 5px at 20px 18px,#ffd56b 98%,transparent) 0 0/56px 48px,
     radial-gradient(ellipse 3px 5px at 48px 42px,#ffd56b 98%,transparent) 0 0/56px 48px,
     var(--berry)}
-header::before{content:"";position:absolute;left:0;right:0;top:0;height:18px;
-  background:radial-gradient(circle at 12px -4px,#2f8f4e 14px,transparent 15px) 0 0/24px 18px}
-header .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:8px 20px}
-h1{margin:0;font:400 clamp(56px,13vw,120px)/.95 "Black Han Sans",sans-serif;letter-spacing:-.01em;
-  text-shadow:0 4px 0 var(--berry-deep)}
-.lead{margin:12px 0 0;font-size:clamp(16px,2.2vw,19px);font-weight:500}
-.berry{width:clamp(84px,17vw,168px);height:auto;margin-bottom:-6px}
-.find{grid-column:1/-1;position:relative;margin-top:clamp(18px,3vw,28px)}
-#q{width:100%;font:500 17px "IBM Plex Sans KR",sans-serif;padding:14px 92px 14px 18px;border:0;border-radius:16px;
-  background:#fff;color:#2b0f14;min-height:54px;box-shadow:0 5px 0 var(--berry-deep)}
+header::before{content:"";position:absolute;left:0;right:0;top:0;height:16px;
+  background:radial-gradient(circle at 12px -4px,#2f8f4e 14px,transparent 15px) 0 0/24px 16px}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px}
+.title{display:flex;align-items:center;gap:12px}
+.berry{width:60px;height:auto;flex:none}
+h1{margin:0;font:400 clamp(40px,6vw,56px)/1 "Black Han Sans",sans-serif;text-shadow:0 3px 0 var(--berry-deep)}
+.lead{margin:4px 0 0;font-size:15px;font-weight:500;opacity:.95}
+.find{flex:1 1 320px;position:relative}
+#q{width:100%;font:500 17px "IBM Plex Sans KR",sans-serif;padding:12px 92px 12px 18px;border:0;border-radius:14px;
+  background:#fff;color:#2b0f14;min-height:52px;box-shadow:0 4px 0 var(--berry-deep)}
 #q::placeholder{color:#9b7a80}
-#clear{position:absolute;right:8px;top:8px;height:38px;padding:0 14px;border:0;border-radius:11px;
+#clear{position:absolute;right:7px;top:7px;height:38px;padding:0 14px;border:0;border-radius:10px;
   font:500 15px "IBM Plex Sans KR",sans-serif;background:#fff0f2;color:#9e1530;cursor:pointer}
 #clear[hidden]{display:none}
 
 /* ---------- 자주 쓰는 것 선반 ---------- */
-.shelf{background:var(--shelf);padding-top:18px;padding-bottom:20px;border-bottom:1px solid var(--line)}
-.shelf h2{font:400 22px/1.2 "Black Han Sans",sans-serif;margin:0 0 10px}
-.chips{display:flex;flex-wrap:wrap;gap:10px}
-.chips a{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:10px 18px;border-radius:999px;
+.shelf{background:var(--shelf);padding-top:12px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.shelf .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.shelf h2{font:400 19px/1.2 "Black Han Sans",sans-serif;margin:0;display:flex;align-items:center;gap:6px}
+.shelf h2 svg{width:20px;height:20px;color:var(--seed)}
+.shelf h2 svg path{fill:currentColor}
+#fav{flex:1}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips a{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 16px;border-radius:999px;
   background:var(--open);color:#fff;font-weight:700;text-decoration:none}
 .chips a.dl{background:transparent;color:var(--leaf);border:2px solid var(--leaf)}
-.hint{margin:0;color:var(--sub)}
+.hint{margin:0;color:var(--sub);font-size:15px}
 
 /* ---------- 분류 고르기 ---------- */
-nav{display:flex;flex-wrap:wrap;gap:6px;padding-block:18px 4px}
+nav{display:flex;flex-wrap:wrap;gap:6px;padding-block:14px 6px}
 nav button{font:500 16px "IBM Plex Sans KR",sans-serif;border:0;background:none;color:var(--sub);
   padding:8px 14px;min-height:44px;border-radius:12px;cursor:pointer}
 nav button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 nav b{font-weight:400;opacity:.7;margin-left:4px}
 
-/* ---------- 도구 목록: 한 줄에 하나씩 ---------- */
-main{padding-bottom:48px}
-.group h2{font:400 26px/1.2 "Black Han Sans",sans-serif;margin:28px 0 4px}
+/* ---------- 세 밭이랑: 분류마다 한 칸씩 나란히 ---------- */
+main{padding-bottom:40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:8px 36px;align-items:start}
+.group{--c:var(--c-toy)}
+.group.g-업무{--c:var(--c-work)}
+.group.g-수업{--c:var(--c-class)}
+.group h2{font:400 24px/1.2 "Black Han Sans",sans-serif;margin:12px 0 0;padding-top:10px;border-top:5px solid var(--c);
+  display:flex;align-items:baseline;gap:8px;color:var(--c)}
+.group h2 b{font:500 15px "IBM Plex Sans KR",sans-serif;color:var(--sub)}
 .rows{list-style:none;margin:0;padding:0}
-.row{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:2px 10px;align-items:center;
-  padding:14px 0;border-bottom:1px solid var(--line)}
-.row h3{margin:0;font-size:18px;font-weight:700;line-height:1.35}
-.row p{margin:2px 0 0;color:var(--sub);font-size:15px;max-width:60ch}
-.row .note{color:var(--open);font-weight:500}
-.acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
-.acts a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 16px;border-radius:12px;
-  font-weight:700;text-decoration:none;white-space:nowrap}
-.go{background:var(--open);color:#fff}
-.go.dl{background:transparent;color:var(--leaf);border:2px solid var(--leaf)}
-.acts a.more{color:var(--sub);font-weight:500}
-.acts a.more:hover{color:var(--ink)}
-.star{width:44px;height:44px;border:0;background:none;border-radius:12px;cursor:pointer;color:var(--line);display:grid;place-items:center}
-.star svg{width:26px;height:26px}
+/* 한 분류만 볼 때는 그 분류 안에서 여러 칸 */
+main.solo{grid-template-columns:1fr}
+main.solo .rows{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));column-gap:36px}
+
+.row{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:0 12px;align-items:start;
+  padding:12px 0;border-bottom:1px solid var(--line)}
+.ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:23px;line-height:1;
+  background:color-mix(in srgb,var(--c) 14%,transparent)}
+.main{display:block;text-decoration:none;padding-top:1px}
+.main h3{margin:0;font-size:17px;font-weight:700;line-height:1.35}
+.main:hover h3{color:var(--open);text-decoration:underline;text-underline-offset:3px}
+.main p{margin:2px 0 0;color:var(--sub);font-size:14.5px;line-height:1.5}
+.tag{display:inline-block;margin-top:5px;font-size:13.5px;font-weight:700;color:var(--leaf);
+  border:1.5px solid currentColor;border-radius:8px;padding:1px 8px}
+.note{color:var(--open);font-weight:500;font-size:14px;margin:4px 0 0}
+.more{grid-column:2;display:flex;flex-wrap:wrap;gap:2px 14px;margin-top:4px}
+.more a{font-size:14px;color:var(--sub);text-decoration:underline;text-underline-offset:3px;
+  min-height:28px;display:inline-flex;align-items:center}
+.more a:hover{color:var(--ink)}
+.more a.dl{color:var(--leaf);font-weight:700}
+.star{grid-column:3;grid-row:1;width:44px;height:44px;border:0;background:none;border-radius:12px;cursor:pointer;color:var(--line);display:grid;place-items:center}
+.star svg{width:24px;height:24px}
 .star path{fill:currentColor}
 .star[aria-pressed=true]{color:var(--seed)}
 .star:hover{color:var(--seed)}
-.empty{padding:32px 0;color:var(--sub)}
-@media(max-width:640px){
-  .row{grid-template-columns:44px minmax(0,1fr)}
-  .acts{grid-column:2;justify-content:flex-start;margin-top:6px}
-}
-footer{border-top:1px solid var(--line);padding-block:20px 36px;color:var(--sub);font-size:14px}
+.empty{grid-column:1/-1;padding:32px 0;color:var(--sub)}
+footer{border-top:1px solid var(--line);padding-block:18px 32px;color:var(--sub);font-size:14px}
 footer a{font-weight:700;color:var(--ink)}
 
 /* 별표 누를 때만 살짝 튀는 움직임 (움직임 줄이기 설정이면 끔) */
@@ -105,19 +122,21 @@ footer a{font-weight:700;color:var(--ink)}
 
 <header class="band">
   <div class="wrap">
-    <div>
-      <h1>딸기농장</h1>
-      <p class="lead">내가 만든 도구를 어느 기기에서든 여기서 열어요</p>
+    <div class="title">
+      <svg class="berry" viewBox="0 0 120 130" aria-hidden="true">
+        <ellipse cx="62" cy="124" rx="36" ry="5" fill="#000" opacity=".18"/>
+        <path d="M60 30c30 0 52 14 50 40-2 30-28 54-50 54S12 100 10 70C8 44 30 30 60 30z" fill="#ff6b80"/>
+        <path d="M60 30c30 0 52 14 50 40-2 30-28 54-50 54 12-12 26-36 24-62-1-14-10-26-24-32z" fill="#b8183a"/>
+        <path d="M26 50c6-9 17-13 28-13" stroke="#ffd0d8" stroke-width="6" stroke-linecap="round" fill="none"/>
+        <g fill="#ffe08a"><ellipse cx="38" cy="62" rx="2.6" ry="4"/><ellipse cx="58" cy="58" rx="2.6" ry="4"/><ellipse cx="80" cy="62" rx="2.6" ry="4"/><ellipse cx="46" cy="82" rx="2.6" ry="4"/><ellipse cx="70" cy="82" rx="2.6" ry="4"/><ellipse cx="90" cy="80" rx="2.6" ry="4"/><ellipse cx="58" cy="102" rx="2.6" ry="4"/><ellipse cx="30" cy="80" rx="2.6" ry="4"/><ellipse cx="78" cy="100" rx="2.6" ry="4"/></g>
+        <path d="M60 34c-10-2-22-8-26-16 10 0 18 2 24 8-2-8 0-16 4-22 4 6 5 14 3 22 6-6 14-8 24-8-4 8-16 14-29 16z" fill="#3aa35d"/>
+        <path d="M60 34c-2-6-1-18 2-28 4 6 5 14 3 22z" fill="#1f7a40"/>
+      </svg>
+      <div>
+        <h1>딸기농장</h1>
+        <p class="lead">내가 만든 도구를 어느 기기에서든 여기서 열어요</p>
+      </div>
     </div>
-    <svg class="berry" viewBox="0 0 120 130" aria-hidden="true">
-      <ellipse cx="62" cy="124" rx="36" ry="5" fill="#000" opacity=".18"/>
-      <path d="M60 30c30 0 52 14 50 40-2 30-28 54-50 54S12 100 10 70C8 44 30 30 60 30z" fill="#ff6b80"/>
-      <path d="M60 30c30 0 52 14 50 40-2 30-28 54-50 54 12-12 26-36 24-62-1-14-10-26-24-32z" fill="#b8183a"/>
-      <path d="M26 50c6-9 17-13 28-13" stroke="#ffd0d8" stroke-width="6" stroke-linecap="round" fill="none"/>
-      <g fill="#ffe08a"><ellipse cx="38" cy="62" rx="2.6" ry="4"/><ellipse cx="58" cy="58" rx="2.6" ry="4"/><ellipse cx="80" cy="62" rx="2.6" ry="4"/><ellipse cx="46" cy="82" rx="2.6" ry="4"/><ellipse cx="70" cy="82" rx="2.6" ry="4"/><ellipse cx="90" cy="80" rx="2.6" ry="4"/><ellipse cx="58" cy="102" rx="2.6" ry="4"/><ellipse cx="30" cy="80" rx="2.6" ry="4"/><ellipse cx="78" cy="100" rx="2.6" ry="4"/></g>
-      <path d="M60 34c-10-2-22-8-26-16 10 0 18 2 24 8-2-8 0-16 4-22 4 6 5 14 3 22 6-6 14-8 24-8-4 8-16 14-29 16z" fill="#3aa35d"/>
-      <path d="M60 34c-2-6-1-18 2-28 4 6 5 14 3 22z" fill="#1f7a40"/>
-    </svg>
     <form class="find" id="findForm" role="search">
       <label for="q" style="position:absolute;left:-9999px">도구 찾기</label>
       <input id="q" type="search" placeholder="찾을 도구 이름이나 하는 일 (예: 타이머)" autocomplete="off">
@@ -128,7 +147,7 @@ footer a{font-weight:700;color:var(--ink)}
 
 <section class="shelf band" aria-labelledby="favTitle">
   <div class="wrap">
-    <h2 id="favTitle">자주 쓰는 것</h2>
+    <h2 id="favTitle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg>자주 쓰는 것</h2>
     <div id="fav"></div>
   </div>
 </section>
@@ -155,14 +174,15 @@ footer a{font-weight:700;color:var(--ink)}
    새 도구를 넣는 법: 아래 { ... }, 한 덩어리를 복사해서 맨 끝에 붙이고 내용을 바꿔요.
 
    name  : 도구 이름
+   icon  : (없어도 됨) 이름 옆 그림. 이모지 하나 (예: "⏱️")
    desc  : 무엇을 하는지 한 줄 설명
    group : 분류. "업무" / "수업" / "장난감" 중 하나 (새 이름을 쓰면 새 분류가 생겨요)
    kind  : 여는 방식. "web"(웹에서 바로) / "zip"(윈도우 프로그램 받기)
            / "ext"(크롬 확장 받기) / "apk"(안드로이드 앱 받기)
-   url   : [열기] 또는 [받기] 버튼을 눌렀을 때 갈 주소
-   info  : (없어도 됨) [설명] 버튼 주소. 보통 깃허브 설명 페이지
+   url   : 이름을 눌렀을 때 열리거나 받아지는 주소
+   info  : (없어도 됨) [설명] 링크 주소. 보통 깃허브 설명 페이지
    note  : (없어도 됨) 빨간 글씨로 보일 주의 사항
-   extra : (없어도 됨) 버튼을 더 달고 싶을 때 [{label:"버튼 이름", url:"주소"}]
+   extra : (없어도 됨) 링크를 더 달고 싶을 때 [{label:"링크 이름", url:"주소"}]
 
    주의: 줄 끝 쉼표(,)와 따옴표("")를 빠뜨리면 페이지가 안 나와요.
    ===================================================================== */
@@ -173,81 +193,81 @@ const GT = "https://github.com/berryst41/toy-store/";    // toy-store 설명·�
 
 const MY_TOOLS = [
   // ---------- 업무에 쓰는 도구 ----------
-  { name:"2학기 학생부 담임 체크리스트", group:"업무", kind:"web",
+  { name:"2학기 학생부 담임 체크리스트", icon:"📝", group:"업무", kind:"web",
     desc:"학교생활기록부 기재 요령과 담임이 챙길 일을 체크하며 봐요",
     url:"https://claude.ai/artifact/NG4MVzCp2F7qEiCSRdMEnc" },
-  { name:"처음 써 보는 Claude", group:"업무", kind:"web",
+  { name:"처음 써 보는 Claude", icon:"💬", group:"업무", kind:"web",
     desc:"AI가 처음인 선생님을 위한 Claude 안내서",
     url:S+"docs/claude-guide.html", info:GS+"tree/main/docs/claude-guide" },
-  { name:"깃허브 첫걸음", group:"업무", kind:"web",
+  { name:"깃허브 첫걸음", icon:"👣", group:"업무", kind:"web",
     desc:"깃허브가 처음인 선생님을 위한 안내서",
     url:S+"docs/github-guide.html", info:GS+"tree/main/docs/github-guide" },
-  { name:"품의작성 도우미", group:"업무", kind:"ext",
+  { name:"품의작성 도우미", icon:"🧾", group:"업무", kind:"ext",
     desc:"쇼핑몰 장바구니를 읽어 에듀파인 품의 제목·본문·품목내역에 넣어요",
     url:GS+"raw/main/pumui/pumui-extension.zip", info:GS+"tree/main/pumui" },
-  { name:"PDF 합본 도우미", group:"업무", kind:"zip",
+  { name:"PDF 합본 도우미", icon:"📚", group:"업무", kind:"zip",
     desc:"한글·엑셀·PDF 파일을 번호 순서대로 인쇄용 PDF 하나로 묶어요",
     url:GS+"raw/main/pdf-merge/pdf-merge.zip", info:GS+"tree/main/pdf-merge" },
-  { name:"메인 모니터로 열기", group:"업무", kind:"zip",
+  { name:"메인 모니터로 열기", icon:"🖥️", group:"업무", kind:"zip",
     desc:"듀얼 모니터에서 한글·엑셀·브라우저가 골라 둔 모니터에 열려요",
     url:GS+"raw/main/main-monitor/main-monitor.zip", info:GS+"tree/main/main-monitor" },
-  { name:"쿨메신저 비서", group:"업무", kind:"zip",
+  { name:"쿨메신저 비서", icon:"📨", group:"업무", kind:"zip",
     desc:"쿨메신저 쪽지를 AI가 할 일·적을 것·기억할 것으로 정리해 줘요",
     url:GS+"raw/main/cool-ai/cool-ai.zip", info:GS+"tree/main/cool-ai" },
 
   // ---------- 수업에 쓰는 도구 ----------
-  { name:"자료 공유 사이트", group:"수업", kind:"web",
+  { name:"자료 공유 사이트", icon:"🔗", group:"수업", kind:"web",
     desc:"사진·영상·파일을 QR코드로 학생들과 주고받아요",
     url:S+"share/", info:GS+"tree/main/share" },
-  { name:"폭탄원숭이", group:"수업", kind:"web",
+  { name:"폭탄원숭이", icon:"💣", group:"수업", kind:"web",
     desc:"3명이 협동해서 폭탄을 해체하는 장애이해교육 게임",
     url:S, info:GS+"tree/main/bomb-monkey" },
-  { name:"마니또 뽑기", group:"수업", kind:"web",
+  { name:"마니또 뽑기", icon:"🎁", group:"수업", kind:"web",
     desc:"아이들이 한 명씩 버튼을 눌러 마니또를 뽑아요",
     url:S+"manitto/", info:GS+"tree/main/manitto" },
-  { name:"협동화 메이커", group:"수업", kind:"web",
+  { name:"협동화 메이커", icon:"🧩", group:"수업", kind:"web",
     desc:"그림을 여러 장으로 쪼개 PDF로 만들고, 칠한 그림을 다시 합쳐요",
     url:S+"coop-art/", info:GS+"tree/main/coop-art" },
-  { name:"이동 타이머", group:"수업", kind:"web",
+  { name:"이동 타이머", icon:"⏱️", group:"수업", kind:"web",
     desc:"정해 둔 시간마다 \"이동하세요!\"를 목소리로 알려 줘요",
     url:S+"move-timer/", info:GS+"tree/main/move-timer" },
-  { name:"경찰과 악당 역할 뽑기", group:"수업", kind:"web",
+  { name:"경찰과 악당 역할 뽑기", icon:"🚓", group:"수업", kind:"web",
     desc:"역할을 한 명씩 몰래 보여 주고, 다 나누면 놀이 타이머가 나와요",
     url:S+"police-villain/", info:GS+"tree/main/police-villain" },
 
   // ---------- 장난감 (내가 쓰려고 만든 것) ----------
-  { name:"AI 딸기", group:"장난감", kind:"web",
+  { name:"AI 딸기", icon:"🍓", group:"장난감", kind:"web",
     desc:"정리·주문을 맡기고 할 일을 챙겨 주는 나만의 AI 에이전트",
     url:T+"AI%EB%94%B8%EA%B8%B0/", info:GT+"tree/main/AI%EB%94%B8%EA%B8%B0" },
-  { name:"AI 비서", group:"장난감", kind:"web",
+  { name:"AI 비서", icon:"🤖", group:"장난감", kind:"web",
     desc:"일정·할 일, 쿨메신저 할 일, 궁금한 것까지 말로 시키는 AI 비서",
     url:T+"ai/", info:GT+"tree/main/AI-%EB%B9%84%EC%84%9C",
     extra:[{label:"캘린더 다리 앱 받기", url:GT+"releases/download/calendar-bridge/calendar-bridge.apk"}] },
-  { name:"저장 정리 비서", group:"장난감", kind:"web",
+  { name:"저장 정리 비서", icon:"📌", group:"장난감", kind:"web",
     desc:"인스타에 저장한 릴스·피드를 AI가 맛집·레시피·여행·쇼핑으로 정리해요",
     url:T+"%EC%A0%80%EC%9E%A5-%EC%A0%95%EB%A6%AC-%EB%B9%84%EC%84%9C/",
     info:GT+"tree/main/%EC%A0%80%EC%9E%A5-%EC%A0%95%EB%A6%AC-%EB%B9%84%EC%84%9C" },
-  { name:"클로드 공부 노트", group:"장난감", kind:"web",
+  { name:"클로드 공부 노트", icon:"📎", group:"장난감", kind:"web",
     desc:"인스타·블로그에서 본 클로드 글을 핵심만 카드로 쌓아 둬요",
     url:T+"%ED%81%B4%EB%A1%9C%EB%93%9C-%EA%B3%B5%EB%B6%80-%EB%85%B8%ED%8A%B8/",
     info:GT+"tree/main/%ED%81%B4%EB%A1%9C%EB%93%9C-%EA%B3%B5%EB%B6%80-%EB%85%B8%ED%8A%B8" },
-  { name:"방탈출 예약 도우미", group:"장난감", kind:"ext",
+  { name:"방탈출 예약 도우미", icon:"🔑", group:"장난감", kind:"ext",
     desc:"예약이 열리는 순간 맞춰 새로고침하고 테마·날짜·시간을 골라 줘요",
     url:GT+"raw/main/%EB%B0%A9%ED%83%88%EC%B6%9C-%EC%98%88%EC%95%BD-%EB%8F%84%EC%9A%B0%EB%AF%B8/%EB%B0%A9%ED%83%88%EC%B6%9C%EC%98%88%EC%95%BD%EB%8F%84%EC%9A%B0%EB%AF%B8.zip",
     info:GT+"tree/main/%EB%B0%A9%ED%83%88%EC%B6%9C-%EC%98%88%EC%95%BD-%EB%8F%84%EC%9A%B0%EB%AF%B8" },
-  { name:"버스 취소표 알리미", group:"장난감", kind:"ext",
+  { name:"버스 취소표 알리미", icon:"🚌", group:"장난감", kind:"ext",
     desc:"매진된 고속버스에 빈자리가 나면 소리·알림으로 알려 줘요",
     url:GT+"raw/main/%EB%B2%84%EC%8A%A4-%EC%B7%A8%EC%86%8C%ED%91%9C-%EC%95%8C%EB%A6%AC%EB%AF%B8/%EB%B2%84%EC%8A%A4%EC%B7%A8%EC%86%8C%ED%91%9C%EC%95%8C%EB%A6%AC%EB%AF%B8.zip",
     info:GT+"tree/main/%EB%B2%84%EC%8A%A4-%EC%B7%A8%EC%86%8C%ED%91%9C-%EC%95%8C%EB%A6%AC%EB%AF%B8" },
 ];
 /* ==================== 목록 끝. 아래는 고치지 않아도 돼요 ==================== */
 
-// 여는 방식별 버튼 글자. web은 빨간 [열기], 나머지는 초록 테두리 받기 버튼
+// 여는 방식별 표시. web은 이름만 누르면 열리고, 나머지는 초록 '받기' 표시가 붙어요
 const KIND = {
-  web:{btn:"열기", dl:false},
-  zip:{btn:"윈도우용 받기", dl:true},
-  ext:{btn:"크롬 확장 받기", dl:true},
-  apk:{btn:"안드로이드 앱 받기", dl:true},
+  web:{tag:"", dl:false},
+  zip:{tag:"⬇ 윈도우 프로그램 받기", dl:true},
+  ext:{tag:"⬇ 크롬 확장 받기", dl:true},
+  apk:{tag:"⬇ 안드로이드 앱 받기", dl:true},
 };
 
 // 글자를 안전하게 바꿔 주는 함수 (목록에 < > 같은 글자가 있어도 화면이 깨지지 않게)
@@ -265,17 +285,22 @@ const $q = document.getElementById("q"), $list = document.getElementById("list")
       $clear = document.getElementById("clear");
 
 const starSvg = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg>';
+const icon = t => esc(t.icon || [...t.name][0]);
 
-// 도구 한 줄 만들기
+// 도구 한 줄 만들기: 그림 · 이름(누르면 열림) · 별표, 아래에 설명 링크
 const row = t => {
   const k = KIND[t.kind] || KIND.web, on = stars.includes(t.name);
-  const btns = [`<a class="go${k.dl ? " dl" : ""}" href="${esc(t.url)}">${k.btn}</a>`]
-    .concat((t.extra || []).map(x => `<a class="go dl" href="${esc(x.url)}">${esc(x.label)}</a>`))
-    .concat(t.info ? [`<a class="more" href="${esc(t.info)}">설명</a>`] : []);
+  const links = (t.info ? [`<a href="${esc(t.info)}">설명</a>`] : [])
+    .concat((t.extra || []).map(x => `<a class="dl" href="${esc(x.url)}">⬇ ${esc(x.label)}</a>`));
   return `<li class="row">
+    <span class="ico" aria-hidden="true">${icon(t)}</span>
+    <a class="main" href="${esc(t.url)}">
+      <h3>${esc(t.name)}</h3><p>${esc(t.desc)}</p>
+      ${k.tag ? `<span class="tag">${k.tag}</span>` : ""}
+      ${t.note ? `<p class="note">${esc(t.note)}</p>` : ""}
+    </a>
     <button class="star" type="button" data-n="${esc(t.name)}" aria-pressed="${on}" aria-label="${esc(t.name)}, 자주 쓰는 것에 ${on ? "빼기" : "넣기"}">${starSvg}</button>
-    <div><h3>${esc(t.name)}</h3><p>${esc(t.desc)}</p>${t.note ? `<p class="note">${esc(t.note)}</p>` : ""}</div>
-    <div class="acts">${btns.join("")}</div>
+    ${links.length ? `<div class="more">${links.join("")}</div>` : ""}
   </li>`;
 };
 
@@ -283,11 +308,11 @@ const row = t => {
 const drawFav = () => {
   const f = MY_TOOLS.filter(t => stars.includes(t.name));
   $fav.innerHTML = f.length
-    ? `<div class="chips">${f.map(t => `<a class="${(KIND[t.kind] || KIND.web).dl ? "dl" : ""}" href="${esc(t.url)}">${esc(t.name)}</a>`).join("")}</div>`
-    : `<p class="hint">아래 목록에서 별을 누르면 그 도구가 여기 모여요. 이 기기에만 기억돼요.</p>`;
+    ? `<div class="chips">${f.map(t => `<a class="${(KIND[t.kind] || KIND.web).dl ? "dl" : ""}" href="${esc(t.url)}"><span aria-hidden="true">${icon(t)}</span>${esc(t.name)}</a>`).join("")}</div>`
+    : `<p class="hint">아래에서 ☆를 누르면 그 도구가 여기 모여요. 이 기기에만 기억돼요.</p>`;
 };
 
-// 아래 목록: 검색어·분류에 맞는 것만
+// 아래 목록: 검색어·분류에 맞는 것만, 분류마다 한 칸씩
 const draw = () => {
   const words = $q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
   $clear.hidden = !words.length;
@@ -297,11 +322,14 @@ const draw = () => {
     return `<button type="button" aria-pressed="${g === tab}" data-g="${esc(g)}">${esc(g)}<b>${n}</b></button>`;
   }).join("");
   const gs = tab === "전체" ? groups.slice(1) : [tab];
-  let html = "";
+  let html = "", shown = 0;
   for (const g of gs) {
     const items = MY_TOOLS.filter(t => t.group === g && match(t));
-    if (items.length) html += `<section class="group"><h2>${esc(g)}</h2><ul class="rows">${items.map(row).join("")}</ul></section>`;
+    if (!items.length) continue;
+    shown++;
+    html += `<section class="group g-${esc(g)}"><h2>${esc(g)}<b>${items.length}개</b></h2><ul class="rows">${items.map(row).join("")}</ul></section>`;
   }
+  $list.classList.toggle("solo", shown === 1);
   $list.innerHTML = html || `<p class="empty">"${esc($q.value.trim())}"에 맞는 도구가 없어요. 다른 낱말로 찾아보거나 지우기를 눌러 전체를 보세요.</p>`;
   drawFav();
 };
@@ -311,7 +339,7 @@ document.getElementById("findForm").addEventListener("submit", e => {
   e.preventDefault();
   // 검색 후 엔터: 맞는 도구가 하나뿐이면 바로 열기
   const one = $list.querySelectorAll(".row");
-  if (one.length === 1) location.href = one[0].querySelector(".go").href;
+  if (one.length === 1) location.href = one[0].querySelector(".main").href;
 });
 $clear.addEventListener("click", () => { $q.value = ""; draw(); $q.focus(); });
 $tabs.addEventListener("click", e => { const b = e.target.closest("button"); if (b) { tab = b.dataset.g; draw(); } });
