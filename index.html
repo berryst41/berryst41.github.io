@@ -76,22 +76,23 @@ nav button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 nav b{font-weight:400;opacity:.7;margin-left:4px}
 
 /* ---------- 세 밭이랑: 분류마다 한 칸씩 나란히 ---------- */
-main{padding-bottom:40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:8px 36px;align-items:start}
+main{padding-bottom:40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:8px 24px;align-items:start}
 .group{--c:var(--c-toy)}
 .group.g-업무{--c:var(--c-work)}
 .group.g-수업{--c:var(--c-class)}
 .group h2{font:400 24px/1.2 "Black Han Sans",sans-serif;margin:12px 0 0;padding-top:10px;border-top:5px solid var(--c);
   display:flex;align-items:baseline;gap:8px;color:var(--c)}
 .group h2 b{font:500 15px "IBM Plex Sans KR",sans-serif;color:var(--sub)}
-.rows{list-style:none;margin:0;padding:0}
+.rows{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:10px}
 /* 한 분류만 볼 때는 그 분류 안에서 여러 칸 */
 main.solo{grid-template-columns:1fr}
-main.solo .rows{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));column-gap:36px}
+main.solo .rows{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
 
 .row{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:0 12px;align-items:start;
-  padding:12px 0;border-bottom:1px solid var(--line)}
+  padding:14px 12px 14px 14px;border-radius:16px;
+  background:color-mix(in srgb,var(--c) 7%,var(--bg));border:1px solid color-mix(in srgb,var(--c) 22%,transparent)}
 .ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:23px;line-height:1;
-  background:color-mix(in srgb,var(--c) 14%,transparent)}
+  background:var(--bg);border:1px solid color-mix(in srgb,var(--c) 22%,transparent)}
 .main{display:block;text-decoration:none;padding-top:1px}
 .main h3{margin:0;font-size:17px;font-weight:700;line-height:1.35}
 .main:hover h3{color:var(--open);text-decoration:underline;text-underline-offset:3px}
