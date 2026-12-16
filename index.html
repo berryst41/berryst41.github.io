@@ -441,7 +441,7 @@ const row = t => {
 
 // 위쪽 선반: 별표 누른 도구를 큰 버튼으로 (누르면 바로 열림)
 const drawFav = () => {
-  const f = MY_TOOLS.filter(t => stars.includes(t.name));
+  const f = ALL.filter(t => stars.includes(t.name));
   document.getElementById("favCount").textContent = f.length ? `${f.length}개` : "";
   $fav.innerHTML = f.length
     ? `<ul class="apps">${f.map(t => {
@@ -460,13 +460,13 @@ const draw = () => {
   $clear.hidden = !words.length;
   const match = t => words.every(w => (t.name + " " + t.desc + " " + t.group).toLowerCase().includes(w));
   $tabs.innerHTML = groups.map(g => {
-    const n = MY_TOOLS.filter(t => (g === "전체" || t.group === g) && match(t)).length;
+    const n = ALL.filter(t => (g === "전체" || t.group === g) && match(t)).length;
     return `<button type="button" aria-pressed="${g === tab}" data-g="${esc(g)}">${esc(g)}<b>${n}</b></button>`;
   }).join("");
   const gs = tab === "전체" ? groups.slice(1) : [tab];
   let html = "", shown = 0;
   for (const g of gs) {
-    const items = MY_TOOLS.filter(t => t.group === g && match(t));
+    const items = ALL.filter(t => t.group === g && match(t));
     if (!items.length) continue;
     shown++;
     html += `<section class="group g-${esc(g)}"><h2>${esc(g)}<b>${items.length}개</b></h2><ul class="rows">${items.map(row).join("")}</ul></section>`;
