@@ -388,6 +388,12 @@ const MY_TOOLS = [
 ];
 /* ==================== 목록 끝. 아래는 고치지 않아도 돼요 ==================== */
 
+// ➕ 도구 올리기로 화면에서 올린 도구는 저장소의 tools.json에 따로 저장돼요.
+const REPO = "berryst41/berryst41.github.io", BRANCH = "main", SITE = "https://berryst41.github.io/";
+let MINE = [];                                   // tools.json에서 읽어 온, 내가 올린 도구
+let ALL = MY_TOOLS.slice();                      // 화면에 보일 전체 = MY_TOOLS + MINE
+const setAll = () => { ALL = MY_TOOLS.concat(MINE.map(t => ({...t, mine:true}))); };
+
 // 여는 방식별 표시. web은 이름만 누르면 열리고, 나머지는 초록 '받기' 표시가 붙어요
 const KIND = {
   web:{tag:"", dl:false},
@@ -404,7 +410,9 @@ let stars = [];
 try { stars = JSON.parse(localStorage.getItem("ddalgi-stars") || "[]"); } catch (e) { stars = []; }
 const saveStars = () => { try { localStorage.setItem("ddalgi-stars", JSON.stringify(stars)); } catch (e) {} };
 
-const groups = ["전체", ...new Set(MY_TOOLS.map(t => t.group))];
+let groups = [];
+const setGroups = () => { groups = ["전체", ...new Set(ALL.map(t => t.group))]; };
+setGroups();
 let tab = "전체";
 const $q = document.getElementById("q"), $list = document.getElementById("list"),
       $tabs = document.getElementById("tabs"), $fav = document.getElementById("fav"),
@@ -419,10 +427,11 @@ const row = t => {
   const links = (k.tag ? [`<a class="tag" href="${esc(t.url)}">${k.tag}</a>`] : [])
     .concat(t.info ? [`<a href="${esc(t.info)}">설명</a>`] : [])
     .concat((t.extra || []).map(x => `<a class="dl" href="${esc(x.url)}">⬇ ${esc(x.label)}</a>`));
+  if (t.mine && hasKey()) links.push(`<button type="button" class="del" data-del="${esc(t.name)}">빼기</button>`);
   return `<li class="row">
     <span class="ico" aria-hidden="true">${icon(t)}</span>
     <a class="main" href="${esc(t.url)}">
-      <h3>${esc(t.name)}</h3><p>${esc(t.desc)}</p>
+      <h3>${esc(t.name)}${t.mine ? `<span class="mine-tag">직접 올림</span>` : ""}</h3><p>${esc(t.desc)}</p>
       ${t.note ? `<p class="note">${esc(t.note)}</p>` : ""}
     </a>
     <button class="star" type="button" data-n="${esc(t.name)}" aria-pressed="${on}" aria-label="${esc(t.name)}, 자주 쓰는 것에 ${on ? "빼기" : "넣기"}">${starSvg}</button>
